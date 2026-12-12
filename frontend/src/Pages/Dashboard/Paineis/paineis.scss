@@ -1,0 +1,399 @@
+.postar-painel,
+.paineis {
+    width: 84%;
+    max-width: 1400px;
+    margin: 32px auto 24px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(135deg,
+            rgba(29, 12, 48, 0.94),
+            rgba(13, 7, 25, 0.97));
+
+    border: 1px solid rgba(153, 0, 255, 0.65);
+    border-radius: 16px;
+
+    box-shadow:
+        0 0 15px rgba(119, 0, 255, 0.08),
+        inset 0 0 25px rgba(126, 0, 255, 0.035);
+}
+
+.postar-painel {
+    padding: 22px 32px 20px;
+
+    .info-postagem {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 22px;
+
+        font-size: 30px;
+        font-weight: 800;
+
+        i {
+            font-size: 39px;
+            color: rgb(126, 0, 255);
+
+            text-shadow:
+                0 0 12px rgba(126, 0, 255, 0.6),
+                0 0 25px rgba(126, 0, 255, 0.3);
+        }
+    }
+
+    .inputs-info {
+        width: 100%;
+
+        form {
+            display: grid;
+            width: 100%;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px 20px;
+            align-items: end;
+            box-sizing: border-box;
+        }
+
+        label {
+            display: block;
+            width: 100%;
+            min-width: 0;
+
+            font-size: 16px;
+            font-weight: 700;
+            color: rgb(239, 225, 255);
+
+            box-sizing: border-box;
+        }
+
+        .painel-info,
+        .select-categoria {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: 56px;
+            margin: 6px 0 0;
+            padding: 0 16px;
+
+            box-sizing: border-box;
+
+            font-family: inherit;
+            font-size: 16px;
+            color: white;
+
+            background: rgba(17, 9, 30, 0.85);
+
+            border: 1px solid rgba(143, 50, 220, 0.5);
+            border-radius: 13px;
+
+            outline: none;
+            transition: 0.25s;
+
+            &.placeholder {
+                color: gray;
+            }
+
+            option {
+                color: white;
+                background: rgb(17, 9, 30);
+            }
+
+            option:first-child {
+                color: gray;
+            }
+        }
+
+        .painel-info {
+            &::placeholder {
+                color: rgb(170, 143, 194);
+            }
+
+            &:focus {
+                border-color: rgb(157, 0, 255);
+
+                box-shadow:
+                    0 0 0 2px rgba(143, 0, 255, 0.12),
+                    0 0 14px rgba(143, 0, 255, 0.15);
+            }
+        }
+
+        .select-categoria {
+            padding-right: 42px;
+
+            font-weight: 600;
+            color: rgb(245, 240, 255);
+
+            background-color: rgba(17, 9, 30, 0.95);
+            background-image:
+                linear-gradient(45deg, transparent 50%, rgb(190, 130, 255) 50%),
+                linear-gradient(135deg, rgb(190, 130, 255) 50%, transparent 50%);
+            background-position:
+                calc(100% - 20px) 24px,
+                calc(100% - 14px) 24px;
+            background-size: 6px 6px;
+            background-repeat: no-repeat;
+
+            appearance: none;
+            cursor: pointer;
+
+            &:hover {
+                border-color: rgba(170, 50, 255, 0.8);
+            }
+
+            &:focus {
+                border-color: rgb(157, 0, 255);
+
+                box-shadow:
+                    0 0 0 2px rgba(143, 0, 255, 0.12),
+                    0 0 14px rgba(143, 0, 255, 0.15);
+            }
+
+            option {
+                color: white;
+                background: rgb(17, 9, 30);
+            }
+        }
+
+        input[type="file"] {
+            grid-column: 1 / 3;
+
+            width: 100%;
+            min-width: 0;
+            height: 62px;
+            padding: 7px;
+
+            display: flex;
+            align-items: center;
+
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
+            color: rgb(190, 160, 220);
+
+            background:
+                linear-gradient(110deg,
+                    rgba(30, 13, 48, 0.95),
+                    rgba(17, 9, 30, 0.95));
+
+            border: 1px solid rgba(143, 50, 220, 0.45);
+            border-radius: 14px;
+
+            cursor: pointer;
+            transition: 0.25s;
+
+            box-sizing: border-box;
+
+            &::file-selector-button {
+                height: 46px;
+                padding: 0 22px;
+                margin-right: 14px;
+
+                font-family: inherit;
+                font-size: 16px;
+                font-weight: 800;
+                color: white;
+
+                background:
+                    linear-gradient(120deg,
+                        rgb(121, 0, 255),
+                        rgb(83, 0, 190));
+
+                border: 1px solid rgba(190, 100, 255, 0.65);
+                border-radius: 10px;
+
+                cursor: pointer;
+                transition: 0.25s;
+            }
+
+            &::file-selector-button:hover {
+                background: rgb(151, 0, 255);
+
+                box-shadow:
+                    0 0 12px rgba(145, 0, 255, 0.45);
+            }
+
+            &:hover {
+                border-color: rgba(170, 50, 255, 0.8);
+
+                box-shadow:
+                    0 0 12px rgba(132, 0, 255, 0.12);
+            }
+
+            &:focus {
+                outline: none;
+                border-color: rgb(157, 0, 255);
+            }
+        }
+
+        .postagem-painel {
+            grid-column: 3;
+
+            width: 100%;
+            min-width: 0;
+            height: 62px;
+
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 800;
+            color: white;
+
+            background:
+                linear-gradient(110deg,
+                    rgb(111, 0, 255),
+                    rgb(143, 0, 255));
+
+            border: none;
+            border-radius: 14px;
+
+            cursor: pointer;
+            transition: 0.25s;
+            box-sizing: border-box;
+
+            &:hover {
+                background:
+                    linear-gradient(110deg,
+                        rgb(137, 0, 255),
+                        rgb(164, 40, 255));
+
+                box-shadow:
+                    0 0 15px rgba(132, 0, 255, 0.5),
+                    0 0 30px rgba(132, 0, 255, 0.2);
+
+                transform: translateY(-2px);
+            }
+
+            &:active {
+                transform: scale(0.98);
+            }
+        }
+    }
+}
+
+.paineis {
+    padding: 20px 26px;
+    margin-top: 24px;
+
+    .info-paineis {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        i {
+            font-size: 32px;
+            color: rgb(153, 0, 255);
+
+            text-shadow:
+                0 0 12px rgba(153, 0, 255, 0.55);
+        }
+
+        .paineis-disponiveis {
+            margin: 0;
+
+            font-size: 25px;
+            font-weight: 800;
+            color: white;
+        }
+    }
+}
+
+@media (max-width: 1050px) {
+
+    .postar-painel,
+    .paineis {
+        width: 90%;
+    }
+
+    .postar-painel {
+        .inputs-info {
+            form {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            label:nth-child(3) {
+                grid-column: 1 / 3;
+            }
+
+            input[type="file"] {
+                grid-column: 1 / 3;
+            }
+
+            .postagem-painel {
+                grid-column: 1 / 3;
+            }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+
+    .postar-painel,
+    .paineis {
+        width: 94%;
+        border-radius: 13px;
+    }
+
+    .postar-painel {
+        padding: 20px 16px;
+
+        .info-postagem {
+            font-size: 25px;
+            gap: 12px;
+
+            i {
+                font-size: 32px;
+            }
+        }
+
+        .inputs-info {
+            form {
+                display: flex;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 16px;
+            }
+
+            label {
+                width: 100%;
+            }
+
+            .painel-info,
+            .select-categoria {
+                height: 52px;
+            }
+
+            input[type="file"] {
+                height: auto;
+                min-height: 58px;
+                padding: 6px;
+
+                font-size: 12px;
+
+                &::file-selector-button {
+                    height: 43px;
+                    padding: 0 12px;
+                    margin-right: 8px;
+
+                    font-size: 14px;
+                }
+            }
+
+            .postagem-painel {
+                height: 55px;
+            }
+        }
+    }
+
+    .paineis {
+        padding: 18px 16px;
+
+        .info-paineis {
+            gap: 10px;
+
+            i {
+                font-size: 27px;
+            }
+
+            .paineis-disponiveis {
+                font-size: 21px;
+            }
+        }
+    }
+}

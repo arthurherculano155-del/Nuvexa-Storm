@@ -1,0 +1,454 @@
+* {
+    font-family: sans-serif;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.tela-login {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: radial-gradient(circle at center, rgb(35, 0, 75), rgb(12, 5, 25) 45%, rgb(5, 5, 12) 80%);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+
+    &::before {
+        content: "";
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        top: 10%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: radial-gradient(circle, rgba(140, 0, 255, 0.2), rgba(100, 0, 200, 0.05) 45%, transparent 70%);
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: -1;
+        animation: pulsarFundo 5s ease-in-out infinite alternate;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(120deg, transparent 30%, rgba(150, 50, 255, 0.04) 50%, transparent 70%);
+        background-size: 200% 200%;
+        pointer-events: none;
+        z-index: -1;
+        animation: luzAmbiente 8s linear infinite;
+    }
+
+    img {
+        width: 300px;
+        margin-top: -30px;
+        padding: 10px;
+        filter: drop-shadow(0 0 15px rgba(140, 0, 255, 0.5));
+        animation:
+            entradaLogo 1.8s cubic-bezier(0.16, 1, 0.3, 1) both,
+            brilhoLogo 4s ease-in-out 1.8s infinite alternate,
+            flutuarLogo 4s ease-in-out 1.8s infinite;
+        will-change: transform, opacity, filter, translate;
+    }
+
+    .Cadastro-Informacoes {
+        display: flex;
+        z-index: 2;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        margin: auto;
+        width: 90%;
+        max-width: 450px;
+        margin-top: -80px;
+        padding: 35px;
+        border: 1px solid rgba(140, 0, 255, 0.5);
+        border-radius: 20px;
+        background: linear-gradient(145deg, rgba(22, 12, 40, 0.98), rgba(10, 7, 20, 0.98));
+        box-shadow: 0 0 30px rgba(120, 0, 255, 0.15), 0 0 80px rgba(100, 0, 200, 0.08), inset 0 0 25px rgba(140, 0, 255, 0.04);
+        animation: entradaCadastro 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+        transform-origin: center;
+        position: relative;
+        overflow: hidden;
+        will-change: transform, opacity;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgb(200, 120, 255), transparent);
+            animation: brilhoBorda 3.5s ease-in-out 1.5s infinite;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(160, 50, 255, 0.08), transparent 35%, transparent 70%, rgba(100, 0, 200, 0.08));
+            pointer-events: none;
+        }
+
+        h1 {
+            color: white;
+            font-size: 30px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 15px rgba(140, 0, 255, 0.7);
+            animation: entradaTitulo 1s ease-out 0.8s both;
+        }
+
+        .formulário-cadastro {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            gap: 22px;
+            position: relative;
+            z-index: 2;
+
+            label {
+                display: flex;
+                flex-direction: column;
+                gap: 9px;
+                color: rgb(220, 200, 255);
+                font-size: 15px;
+                font-weight: bold;
+                animation: entradaCampo 0.8s ease-out both;
+
+                &:nth-child(1) {
+                    animation-delay: 0.9s;
+                }
+
+                &:nth-child(2) {
+                    animation-delay: 1.05s;
+                }
+
+                &:nth-child(3) {
+                    animation-delay: 1.2s;
+                }
+
+                input {
+                    width: 100%;
+                    height: 48px;
+                    padding: 0 15px;
+                    outline: none;
+                    border: 1px solid rgba(140, 0, 255, 0.4);
+                    border-radius: 9px;
+                    background: rgb(18, 14, 30);
+                    color: white;
+                    font-size: 14px;
+                    transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, transform 0.35s ease;
+
+                    &::placeholder {
+                        color: rgb(130, 120, 145);
+                    }
+
+                    &:focus {
+                        border-color: rgb(190, 90, 255);
+                        box-shadow: 0 0 15px rgba(140, 0, 255, 0.45), inset 0 0 10px rgba(140, 0, 255, 0.08);
+                        background: rgb(27, 17, 45);
+                        transform: translateY(-2px);
+                    }
+
+                    &:hover {
+                        border-color: rgba(170, 60, 255, 0.9);
+                    }
+                }
+            }
+
+            input[type="submit"] {
+                width: 100%;
+                height: 50px;
+                margin-top: 5px;
+                border: 1px solid rgb(190, 90, 255);
+                border-radius: 10px;
+                background: linear-gradient(135deg, rgb(100, 0, 200), rgb(160, 30, 255), rgb(110, 0, 220));
+                background-size: 200% 200%;
+                color: white;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.5s ease;
+                box-shadow: 0 0 15px rgba(140, 0, 255, 0.35);
+                animation: entradaBotao 0.9s ease-out 1.35s both;
+
+                &:hover {
+                    background-position: 100% 50%;
+                    box-shadow: 0 0 20px rgba(140, 0, 255, 0.7), 0 0 45px rgba(140, 0, 255, 0.3);
+                    transform: translateY(-4px) scale(1.025);
+                }
+
+                &:active {
+                    transform: translateY(1px) scale(0.97);
+                    box-shadow: 0 0 12px rgba(140, 0, 255, 0.4);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid white;
+                    outline-offset: 4px;
+                }
+
+                &:disabled {
+                    background: linear-gradient(110deg, rgb(60, 0, 119), rgb(96, 0, 168));
+                    border-color: rgba(100, 49, 136, 0.65);
+                    color: rgba(255, 255, 255, 0.55);
+                    cursor: not-allowed;
+                    opacity: 0.75;
+                    box-shadow: none;
+                    transform: none;
+                }
+            }
+        }
+
+        .trocar-aba {
+            display: flex;
+            width: 100%;
+            gap: 8px;
+            margin-top: 25px;
+            padding: 4px;
+            border: 1px solid rgba(140, 0, 255, 0.15);
+            border-radius: 10px;
+            background: rgba(5, 5, 15, 0.45);
+            position: relative;
+            z-index: 2;
+
+            .Botão {
+                flex: 1;
+                min-height: 40px;
+                padding: 9px 12px;
+                border: 1px solid transparent;
+                border-radius: 7px;
+                background: transparent;
+                color: rgb(145, 135, 160);
+                font-size: 13px;
+                font-weight: 500;
+                cursor: pointer;
+                transition: all 0.25s ease;
+
+                &:hover {
+                    color: rgb(220, 200, 255);
+                    background: rgba(140, 0, 255, 0.07);
+                }
+
+                &:active {
+                    transform: scale(0.98);
+                }
+
+                &:focus-visible {
+                    outline: 2px solid rgba(190, 90, 255, 0.7);
+                    outline-offset: 2px;
+                }
+
+                &.Ativo {
+                    border-color: rgba(160, 70, 255, 0.25);
+                    background: rgba(120, 30, 190, 0.18);
+                    color: rgb(220, 195, 255);
+                    font-weight: 600;
+                    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+                }
+            }
+        }
+    }
+}
+
+@keyframes entradaLogo {
+    0% {
+        opacity: 0;
+        transform: translateY(-700px) rotate(180deg) scale(0.2);
+        filter: blur(20px) drop-shadow(0 0 0 rgba(140, 0, 255, 0));
+    }
+
+    65% {
+        opacity: 1;
+        transform: translateY(25px) rotate(-12deg) scale(1.15);
+        filter: blur(0) drop-shadow(0 0 35px rgba(160, 40, 255, 0.8));
+    }
+
+    82% {
+        transform: translateY(-10px) rotate(5deg) scale(0.96);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+    }
+}
+
+@keyframes brilhoLogo {
+    from {
+        filter: drop-shadow(0 0 12px rgba(140, 0, 255, 0.45));
+    }
+
+    to {
+        filter: drop-shadow(0 0 35px rgba(170, 50, 255, 0.9));
+    }
+}
+
+@keyframes flutuarLogo {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+@keyframes entradaCadastro {
+    0% {
+        opacity: 0;
+        transform: translateY(180px) scale(0.65) rotateX(20deg);
+        filter: blur(15px);
+    }
+
+    70% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.025) rotateX(0deg);
+        filter: blur(0);
+    }
+
+    85% {
+        transform: translateY(5px) scale(0.99);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes entradaTitulo {
+    from {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.9);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes entradaCampo {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes entradaBotao {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulsarFundo {
+    from {
+        opacity: 0.5;
+        transform: translateX(-50%) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.2);
+    }
+}
+
+@keyframes luzAmbiente {
+    from {
+        background-position: 100% 0%;
+    }
+
+    to {
+        background-position: -100% 100%;
+    }
+}
+
+@keyframes brilhoBorda {
+    0% {
+        left: -100%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 150%;
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .tela-login {
+        img {
+            width: 170px;
+        }
+
+        .Cadastro-Informacoes {
+            padding: 25px;
+            width: 92%;
+
+            h1 {
+                font-size: 25px;
+            }
+
+            .formulário-cadastro {
+                input[type="submit"] {
+                    height: 46px;
+                    font-size: 14px;
+                }
+            }
+
+            .trocar-aba {
+                gap: 5px;
+
+                .Botão {
+                    padding: 8px 5px;
+                    font-size: 12px;
+                    min-height: 38px;
+                }
+            }
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tela-login,
+    .tela-login::before,
+    .tela-login::after,
+    .tela-login img,
+    .Cadastro-Informacoes,
+    .Cadastro-Informacoes h1,
+    .formulário-cadastro label,
+    .formulário-cadastro input[type="submit"] {
+        animation: none !important;
+        transition: none !important;
+    }
+}

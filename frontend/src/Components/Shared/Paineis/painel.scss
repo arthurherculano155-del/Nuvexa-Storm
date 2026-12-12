@@ -1,0 +1,1382 @@
+.paineis-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    padding: 20px 0;
+    margin-top: 20px;
+    align-items: stretch;
+
+    > p {
+        grid-column: 1 / -1;
+        padding: 25px;
+        color: rgba(231, 216, 247, 0.75);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 19px;
+        text-align: center;
+    }
+}
+
+.painel-infos {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(22, 13, 35, 0.98), rgba(13, 9, 23, 0.99));
+    border: 1px solid rgba(135, 35, 230, 0.48);
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25), inset 0 0 15px rgba(126, 34, 206, 0.035);
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 15px;
+        width: 55px;
+        height: 2px;
+        background: linear-gradient(90deg, rgb(192, 38, 255), rgb(124, 0, 255), transparent);
+        box-shadow: 0 0 12px rgba(168, 45, 255, 0.8);
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 200px;
+        height: 200px;
+        background: rgba(126, 0, 255, 0.08);
+        filter: blur(75px);
+        pointer-events: none;
+        transition: 0.3s ease;
+    }
+
+    &:hover {
+        transform: translateY(-5px);
+        border-color: rgba(174, 61, 255, 0.85);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(126, 0, 255, 0.13);
+
+        &::after {
+            background: rgba(155, 30, 255, 0.17);
+        }
+
+        .imagem-painel {
+            transform: scale(1.045);
+        }
+
+        .nome-painel {
+            color: rgb(217, 160, 255);
+        }
+    }
+
+    .comprar-modal {
+        position: absolute;
+        z-index: 5;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 12%;
+        height: 10%;
+        padding: 0;
+        color: rgb(255, 105, 125);
+        background: rgba(13, 9, 23, 0.88);
+        border: 1px solid rgba(255, 75, 110, 0.35);
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), inset 0 0 10px rgba(255, 65, 100, 0.04);
+        transition: 0.25s ease;
+
+        &:hover {
+            color: white;
+            background: rgba(210, 35, 75, 0.95);
+            border-color: rgba(255, 90, 125, 0.9);
+            transform: scale(1.08);
+            box-shadow: 0 0 15px rgba(255, 45, 90, 0.3), 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        &:active {
+            transform: scale(0.94);
+        }
+
+        i {
+            pointer-events: none;
+        }
+
+        &.roxo {
+            color: rgb(255, 255, 255);
+            background: linear-gradient(135deg, rgb(126, 0, 255), rgb(174, 61, 255), rgb(112, 0, 220));
+            border: 1px solid rgba(210, 155, 255, 0.75);
+            box-shadow: 0 0 12px rgba(145, 35, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+
+            &:hover {
+                color: white;
+                background: linear-gradient(135deg, rgb(155, 35, 255), rgb(195, 90, 255));
+                border-color: rgb(225, 185, 255);
+                box-shadow: 0 0 12px rgba(174, 61, 255, 0.55), 0 0 25px rgba(126, 0, 255, 0.3);
+                transform: scale(1.09);
+            }
+
+            &:active {
+                transform: scale(0.93);
+                box-shadow: 0 0 8px rgba(174, 61, 255, 0.4);
+            }
+        }
+    }
+
+    .imagem-painel {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 100%;
+        height: 155px;
+        object-fit: cover;
+        object-position: center;
+        background: rgb(8, 5, 14);
+        border: 1px solid rgba(155, 65, 255, 0.2);
+        border-radius: 12px;
+        transition: transform 0.45s ease;
+    }
+
+    .nome-painel {
+        position: relative;
+        z-index: 1;
+        margin: 13px 2px 7px;
+        color: rgb(245, 237, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        transition: color 0.3s ease;
+    }
+
+    .categoria-painel {
+        position: relative;
+        z-index: 1;
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        margin: 0 2px 10px;
+        padding: 5px 11px;
+        color: rgb(195, 130, 255);
+        background: rgba(126, 0, 255, 0.12);
+        border: 1px solid rgba(155, 65, 255, 0.25);
+        border-radius: 7px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .descricao-painel {
+        position: relative;
+        z-index: 1;
+        margin: 0 2px;
+        min-height: 48px;
+        color: rgba(231, 216, 247, 0.82);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    > p {
+        position: relative;
+        z-index: 1;
+        margin: 10px 2px 0;
+        color: rgba(231, 216, 247, 0.7);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 15px;
+    }
+
+    h2:last-of-type {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        margin: auto 2px 0;
+        padding-top: 13px;
+        color: rgb(184, 74, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        border-top: 1px solid rgba(150, 55, 255, 0.2);
+        text-shadow: 0 0 12px rgba(168, 45, 255, 0.35);
+    }
+
+    .comprar {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        min-height: 43px;
+        margin-top: 15px;
+        padding: 10px 15px;
+        color: white;
+        background: linear-gradient(100deg, rgb(126, 0, 255), rgb(174, 61, 255));
+        border: 1px solid rgba(205, 145, 255, 0.35);
+        border-radius: 10px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(126, 0, 255, 0.2);
+        transition: 0.25s ease;
+
+        &:hover {
+            background: linear-gradient(100deg, rgb(150, 30, 255), rgb(192, 90, 255));
+            box-shadow: 0 0 20px rgba(168, 45, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        &:active {
+            transform: scale(0.97);
+        }
+    }
+}
+
+.area-pesquisa {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 80%;
+    max-width: 1100px;
+    margin: 20px auto 0;
+    box-sizing: border-box;
+
+    .pesquisas-categorias {
+        position: relative;
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 9px;
+        width: 100%;
+        max-width: 100%;
+        padding: 12px;
+        box-sizing: border-box;
+        background: linear-gradient(145deg, rgba(22, 13, 38, 0.96), rgba(10, 7, 20, 0.98));
+        border: 1px solid rgba(155, 75, 255, 0.48);
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.22), inset 0 0 20px rgba(126, 0, 255, 0.045), 0 0 12px rgba(126, 0, 255, 0.08);
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 20px;
+            width: 75px;
+            height: 2px;
+            background: linear-gradient(90deg, rgb(190, 90, 255), transparent);
+            box-shadow: 0 0 10px rgba(168, 45, 255, 0.6);
+        }
+
+        .pesquisa-categoria {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1 1 auto;
+            min-width: 105px;
+            min-height: 43px;
+            padding: 9px 20px;
+            color: rgba(220, 205, 240, 0.75);
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(155, 75, 255, 0.18);
+            border-radius: 10px;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+
+            &:hover {
+                color: white;
+                background: rgba(126, 0, 255, 0.13);
+                border-color: rgba(174, 61, 255, 0.65);
+                box-shadow: 0 0 13px rgba(126, 0, 255, 0.12);
+                transform: translateY(-2px);
+            }
+
+            &:active {
+                transform: scale(0.96);
+            }
+
+            &.Ativo {
+                color: white;
+                background: linear-gradient(115deg, rgb(126, 0, 255), rgb(169, 54, 245));
+                border-color: rgba(207, 155, 255, 0.8);
+                box-shadow: 0 0 16px rgba(126, 0, 255, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+                text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+            }
+
+            &:focus-visible {
+                outline: 2px solid rgb(195, 130, 255);
+                outline-offset: 3px;
+            }
+        }
+    }
+
+    .pesquisar-nome {
+        display: flex;
+        align-items: stretch;
+        width: 115%;
+        max-width: none;
+        min-width: 0;
+        margin-left: -7.5%;
+        border-radius: 14px;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+
+        .Input-Pesquisar {
+            flex: 1;
+            min-width: 0;
+            width: 0;
+            height: 68px;
+            padding: 0 22px;
+            color: rgb(245, 240, 255);
+            background: linear-gradient(145deg, rgb(18, 13, 29), rgb(12, 9, 21));
+            border: 1px solid rgba(155, 75, 255, 0.35);
+            border-right: none;
+            border-radius: 14px 0 0 14px;
+            outline: none;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 19px;
+            font-weight: 500;
+            transition: 0.3s ease;
+            box-sizing: border-box;
+            margin-top: 20px;
+
+            &::placeholder {
+                color: rgba(210, 190, 235, 0.45);
+            }
+
+            &:hover {
+                border-color: rgba(174, 85, 255, 0.6);
+            }
+
+            &:focus {
+                background: rgb(19, 14, 32);
+                border-color: rgb(155, 65, 255);
+                box-shadow: inset 0 0 12px rgba(126, 0, 255, 0.06);
+            }
+        }
+
+        .pesquisa {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 68px;
+            width: 68px;
+            height: 68px;
+            padding: 0;
+            color: white;
+            background: linear-gradient(135deg, rgb(126, 0, 255), rgb(174, 61, 255));
+            border: 1px solid rgba(190, 115, 255, 0.5);
+            border-radius: 0 14px 14px 0;
+            font-size: 21px;
+            margin-top: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(126, 0, 255, 0.2);
+            transition: 0.25s ease;
+
+            i {
+                transition: transform 0.25s ease;
+            }
+
+            &:hover {
+                background: linear-gradient(135deg, rgb(150, 30, 255), rgb(192, 90, 255));
+                box-shadow: 0 0 20px rgba(168, 45, 255, 0.4);
+
+                i {
+                    transform: scale(1.12);
+                }
+            }
+
+            &:active {
+                transform: scale(0.94);
+            }
+
+            &:focus-visible {
+                outline: 2px solid rgb(195, 130, 255);
+                outline-offset: 3px;
+            }
+        }
+    }
+}
+
+.fundo-modal {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 25px;
+    overflow-y: auto;
+    background: rgba(5, 3, 12, 0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: aparecer-fundo 0.25s ease;
+}
+
+.modal-comprar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 75vh;
+    max-width: 1200px;
+    min-height: 600px;
+    max-height: 850px;
+    overflow-y: auto;
+    background: linear-gradient(145deg, rgb(25, 15, 40), rgb(11, 7, 20));
+    border: 1px solid rgba(155, 65, 255, 0.48);
+    border-radius: 24px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.65), 0 0 45px rgba(126, 0, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    animation: subir-modal 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(155, 65, 255, 0.5) transparent;
+
+    &::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: rgba(155, 65, 255, 0.5);
+        border-radius: 10px;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10%;
+        width: 80%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgb(192, 80, 255), transparent);
+        box-shadow: 0 0 15px rgba(168, 45, 255, 0.7);
+    }
+
+    .fechar-modal {
+        position: absolute;
+        z-index: 10;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 43px;
+        height: 43px;
+        padding: 0;
+        color: rgba(231, 216, 247, 0.8);
+        background: rgba(12, 8, 21, 0.85);
+        border: 1px solid rgba(180, 120, 220, 0.2);
+        border-radius: 12px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.25s ease;
+
+        &:hover {
+            color: white;
+            background: rgb(160, 35, 90);
+            border-color: rgba(255, 100, 150, 0.7);
+            transform: rotate(90deg);
+        }
+
+        &:active {
+            transform: scale(0.92);
+        }
+    }
+}
+
+.modal-comprar-produto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 45px 50px;
+    min-height: 390px;
+    border-bottom: 1px solid rgba(155, 65, 255, 0.16);
+}
+
+.imagem-container-comprar {
+    position: relative;
+    min-width: 0;
+    min-height: 300px;
+    height: 100%;
+    overflow: hidden;
+    background: rgb(8, 5, 14);
+    border: 1px solid rgba(155, 65, 255, 0.35);
+    border-radius: 19px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 25px rgba(126, 0, 255, 0.08);
+
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 50% 0 0;
+        background: linear-gradient(transparent, rgba(8, 4, 15, 0.65));
+        pointer-events: none;
+    }
+
+    .imagem-painel-comprar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.5s ease;
+    }
+
+    &:hover .imagem-painel-comprar {
+        transform: scale(1.05);
+    }
+
+    .selo-pagamento {
+        position: absolute;
+        z-index: 2;
+        left: 18px;
+        bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 15px;
+        color: rgb(225, 205, 255);
+        background: rgba(20, 10, 35, 0.88);
+        border: 1px solid rgba(170, 90, 255, 0.4);
+        border-radius: 10px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        backdrop-filter: blur(8px);
+
+        i {
+            color: rgb(190, 110, 255);
+        }
+    }
+}
+
+.informacoes-comprar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 15px 5px;
+
+    .categoria-comprar {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 18px;
+        color: rgb(183, 105, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 1.8px;
+
+        i {
+            font-size: 16px;
+        }
+    }
+
+    .nome-painel-comprar {
+        margin: 0;
+        color: rgb(248, 240, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: clamp(30px, 3vw, 43px);
+        font-weight: 800;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+    }
+
+    .categoria-painel {
+        display: inline-flex;
+        align-items: center;
+        width: fit-content;
+        margin: 12px 0 0;
+        padding: 7px 14px;
+        color: rgb(195, 130, 255);
+        background: rgba(126, 0, 255, 0.12);
+        border: 1px solid rgba(155, 65, 255, 0.3);
+        border-radius: 8px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        box-shadow: inset 0 0 12px rgba(126, 0, 255, 0.05), 0 0 12px rgba(126, 0, 255, 0.06);
+    }
+}
+
+.preco-container-comprar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 28px;
+    padding: 20px 22px;
+    background: linear-gradient(100deg, rgba(126, 0, 255, 0.16), rgba(126, 0, 255, 0.035));
+    border: 1px solid rgba(155, 65, 255, 0.3);
+    border-radius: 15px;
+
+    span {
+        color: rgba(231, 216, 247, 0.65);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .preco-painel-comprar {
+        margin: 0;
+        color: rgb(195, 116, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 43px;
+        font-weight: 800;
+        text-shadow: 0 0 18px rgba(168, 45, 255, 0.3);
+    }
+}
+
+.detalhes-pagamento {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 23px;
+
+    div {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        color: rgba(231, 216, 247, 0.78);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 17px;
+        font-weight: 600;
+
+        i {
+            color: rgb(172, 100, 255);
+            font-size: 15px;
+        }
+    }
+}
+
+.modal-comprar-pix {
+    padding: 30px 50px 35px;
+}
+
+.cabecalho-pix {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+
+    .icone-pix {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 52px;
+        height: 52px;
+        flex-shrink: 0;
+        color: rgb(195, 130, 255);
+        background: rgba(126, 0, 255, 0.15);
+        border: 1px solid rgba(155, 65, 255, 0.3);
+        border-radius: 14px;
+        font-size: 24px;
+    }
+
+    h3 {
+        margin: 0 0 4px;
+        color: rgb(248, 240, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+        color: rgba(231, 216, 247, 0.62);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 16px;
+    }
+}
+
+.conteudo-pix {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 35px;
+    align-items: center;
+    padding: 30px;
+    background: rgba(126, 0, 255, 0.045);
+    border: 1px solid rgba(155, 65, 255, 0.19);
+    border-radius: 19px;
+}
+
+.qr-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(155, 65, 255, 0.2);
+    border-radius: 16px;
+
+    svg {
+        display: block;
+        width: 220px;
+        height: 220px;
+        max-width: 100%;
+        padding: 12px;
+        background: white;
+        border-radius: 12px;
+    }
+
+    span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: rgba(231, 216, 247, 0.7);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        text-align: center;
+
+        i {
+            color: rgb(183, 105, 255);
+        }
+    }
+}
+
+.informacoes-pix {
+    min-width: 0;
+
+    .pix-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 20px;
+        padding: 9px 14px;
+        color: rgb(255, 207, 125);
+        background: rgba(255, 175, 55, 0.08);
+        border: 1px solid rgba(255, 175, 55, 0.2);
+        border-radius: 9px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .status-indicador {
+        width: 8px;
+        height: 8px;
+        background: rgb(255, 183, 75);
+        border-radius: 50%;
+        box-shadow: 0 0 9px rgba(255, 183, 75, 0.65);
+        animation: pulsar-status 1.5s infinite;
+    }
+
+    h4 {
+        margin: 0 0 9px;
+        color: rgb(245, 237, 255);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 24px;
+        font-weight: 800;
+    }
+
+    > p {
+        margin: 0 0 20px;
+        color: rgba(231, 216, 247, 0.65);
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 17px;
+        line-height: 1.5;
+    }
+}
+
+.area-pix {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 14px;
+    background: rgba(7, 4, 14, 0.75);
+    border: 1px solid rgba(155, 65, 255, 0.3);
+    border-radius: 13px;
+    transition: border-color 0.25s ease;
+
+    &:focus-within {
+        border-color: rgba(174, 85, 255, 0.8);
+    }
+
+    p {
+        flex: 1;
+        min-width: 0;
+        max-height: 75px;
+        margin: 0;
+        color: rgba(231, 216, 247, 0.72);
+        font-family: monospace;
+        font-size: 12px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+        word-break: break-all;
+        overflow: hidden;
+    }
+
+    .copiar-codigo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        color: white;
+        background: linear-gradient(135deg, rgb(126, 0, 255), rgb(174, 61, 255));
+        border: 1px solid rgba(205, 145, 255, 0.35);
+        border-radius: 11px;
+        font-size: 19px;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(126, 0, 255, 0.2);
+        transition: 0.25s ease;
+
+        &:hover {
+            background: rgb(174, 61, 255);
+            box-shadow: 0 0 18px rgba(168, 45, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        &:active {
+            transform: scale(0.94);
+        }
+    }
+}
+
+.aviso-pix {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 17px;
+    color: rgba(231, 216, 247, 0.55);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+
+    i {
+        margin-top: 3px;
+        color: rgb(174, 100, 255);
+    }
+}
+
+.rodape-modal-comprar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: auto;
+    padding: 17px 20px;
+    color: rgba(231, 216, 247, 0.48);
+    background: rgba(5, 3, 12, 0.35);
+    border-top: 1px solid rgba(155, 65, 255, 0.12);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+
+    i {
+        color: rgb(151, 90, 220);
+    }
+}
+
+@keyframes aparecer-fundo {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes subir-modal {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulsar-status {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 9px rgba(255, 183, 75, 0.65);
+    }
+
+    50% {
+        opacity: 0.45;
+        box-shadow: 0 0 3px rgba(255, 183, 75, 0.2);
+    }
+}
+
+@media (max-width: 1100px) {
+    .paineis-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .painel-infos .imagem-painel {
+        height: 165px;
+    }
+
+    .modal-comprar {
+        width: 85%;
+    }
+
+    .modal-comprar-produto {
+        gap: 25px;
+        padding: 35px;
+    }
+
+    .modal-comprar-pix {
+        padding: 25px 35px 30px;
+    }
+}
+
+@media (max-width: 750px) {
+    .fundo-modal {
+        padding: 18px;
+    }
+
+    .modal-comprar {
+        width: 95%;
+        height: auto;
+        min-height: 0;
+        max-height: calc(100vh - 36px);
+    }
+
+    .modal-comprar-produto {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px;
+    }
+
+    .imagem-container-comprar {
+        height: 250px;
+        min-height: 0;
+    }
+
+    .informacoes-comprar {
+        padding: 0;
+
+        .nome-painel-comprar {
+            font-size: 28px;
+        }
+    }
+
+    .preco-container-comprar {
+        margin-top: 15px;
+    }
+
+    .detalhes-pagamento {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .modal-comprar-pix {
+        padding: 30px 25px 30px;
+    }
+
+    .conteudo-pix {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px;
+        margin-top: 15px;
+    }
+
+    .qr-container {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    .informacoes-pix {
+        margin-top: 8px;
+    }
+
+    .cabecalho-pix {
+        margin-bottom: 22px;
+    }
+}
+
+@media (max-width: 650px) {
+    .paineis-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 15px 0;
+    }
+
+    .painel-infos {
+        padding: 13px;
+
+        .comprar-modal {
+            top: 17px;
+            right: 17px;
+        }
+
+        .imagem-painel {
+            height: 200px;
+        }
+
+        .nome-painel {
+            font-size: 24px;
+        }
+
+        .descricao-painel {
+            min-height: auto;
+            font-size: 16px;
+        }
+
+        h2:last-of-type {
+            margin-top: 18px;
+            font-size: 27px;
+        }
+    }
+
+    .area-pesquisa {
+        width: 92%;
+        gap: 13px;
+
+        .pesquisas-categorias {
+            display: flex;
+            width: 100%;
+            box-sizing: border-box;
+            gap: 7px;
+            padding: 8px;
+            margin-top: 0;
+
+            .pesquisa-categoria {
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 9px 12px;
+                font-size: 14px;
+            }
+        }
+
+        .pesquisar-nome {
+            width: 100%;
+            max-width: none;
+            margin-left: 0;
+
+            .Input-Pesquisar {
+                height: 62px;
+                font-size: 16px;
+                padding: 0 16px;
+            }
+
+            .pesquisa {
+                flex-basis: 58px;
+                width: 58px;
+                height: 62px;
+            }
+        }
+    }
+
+    .fundo-modal {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .modal-comprar {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: calc(100vh - 24px);
+        border-radius: 17px;
+
+        .fechar-modal {
+            top: 12px;
+            right: 12px;
+            width: 35px;
+            height: 35px;
+        }
+    }
+
+    .modal-comprar-produto {
+        gap: 17px;
+        padding: 18px;
+    }
+
+    .imagem-container-comprar {
+        height: 210px;
+        border-radius: 12px;
+    }
+
+    .informacoes-comprar {
+        .categoria-comprar {
+            font-size: 12px;
+        }
+
+        .nome-painel-comprar {
+            font-size: 25px;
+        }
+
+        .categoria-painel {
+            font-size: 15px;
+            padding: 6px 11px;
+        }
+    }
+
+    .preco-container-comprar {
+        padding: 12px;
+
+        .preco-painel-comprar {
+            font-size: 29px;
+        }
+    }
+
+    .detalhes-pagamento {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .modal-comprar-pix {
+        padding: 35px 18px 25px;
+    }
+
+    .cabecalho-pix {
+        gap: 10px;
+        margin-bottom: 25px;
+
+        .icone-pix {
+            width: 40px;
+            height: 40px;
+        }
+
+        h3 {
+            font-size: 20px;
+        }
+
+        p {
+            font-size: 13px;
+        }
+    }
+
+    .conteudo-pix {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 16px;
+        margin-top: 18px;
+    }
+
+    .qr-container {
+        width: 100%;
+        max-width: 260px;
+        padding: 15px;
+        margin: 0 auto;
+
+        svg {
+            width: 190px;
+            height: 190px;
+        }
+    }
+
+    .informacoes-pix {
+        margin-top: 10px;
+
+        .pix-status {
+            margin-bottom: 16px;
+        }
+
+        h4 {
+            font-size: 19px;
+        }
+
+        > p {
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+    }
+
+    .area-pix {
+        gap: 7px;
+        padding: 8px;
+
+        p {
+            font-size: 10px;
+        }
+
+        .copiar-codigo {
+            width: 39px;
+            height: 39px;
+        }
+    }
+
+    .aviso-pix {
+        margin-top: 15px;
+        font-size: 13px;
+    }
+
+    .rodape-modal-comprar {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .fundo-modal {
+        padding: 8px;
+    }
+
+    .modal-comprar {
+        max-height: calc(100vh - 16px);
+    }
+
+    .modal-comprar-produto {
+        padding: 15px;
+    }
+
+    .modal-comprar-pix {
+        padding: 32px 15px 20px;
+    }
+
+    .informacoes-comprar .nome-painel-comprar {
+        font-size: 23px;
+    }
+
+    .preco-container-comprar .preco-painel-comprar {
+        font-size: 26px;
+    }
+
+    .area-pesquisa {
+        width: 94%;
+
+        .pesquisas-categorias {
+            gap: 5px;
+            padding: 6px;
+            margin-top: 0;
+
+            .pesquisa-categoria {
+                padding: 8px 6px;
+                font-size: 13px;
+            }
+        }
+    }
+
+    .conteudo-pix {
+        gap: 22px;
+        padding: 12px;
+    }
+
+    .qr-container svg {
+        width: 175px;
+        height: 175px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .painel-infos,
+    .painel-infos .imagem-painel,
+    .painel-infos .comprar-modal,
+    .painel-infos .comprar,
+    .modal-comprar,
+    .modal-comprar *,
+    .modal-excluir,
+    .fundo-modal,
+    .area-pesquisa * {
+        animation: none;
+        transition: none;
+    }
+
+    .painel-infos:hover {
+        transform: none;
+    }
+}
+
+
+.informacoes-pix {
+    .Confirmar-Pagamento {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        width: 100%;
+        min-height: 52px;
+        margin-top: 22px;
+        padding: 13px 18px;
+        color: rgb(255, 255, 255);
+        background: linear-gradient(110deg, rgb(118, 55, 190), rgb(58, 48, 150));
+        border: 1px solid rgba(161, 115, 235, 0.55);
+        border-radius: 12px;
+        font-family: 'Rajdhani', sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.35;
+        text-align: center;
+        cursor: pointer;
+        box-shadow: 0 5px 16px rgba(55, 180, 65, 0.18),
+            inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        transition: background 0.25s ease, border-color 0.25s ease,
+            box-shadow 0.25s ease, transform 0.25s ease;
+
+        i {
+            flex-shrink: 0;
+            font-size: 17px;
+            transition: transform 0.25s ease;
+        }
+
+        &:hover {
+            color: white;
+            background: linear-gradient(110deg, rgb(75, 65, 210), rgb(62, 64, 175));
+            border-color: rgba(148, 140, 255, 0.85);
+            box-shadow: 0 0 18px rgba(65, 200, 75, 0.32),
+                0 5px 18px rgba(0, 0, 0, 0.25);
+            transform: translateY(-2px);
+
+            i {
+                transform: scale(1.12);
+            }
+        }
+
+        &:active {
+            transform: scale(0.98);
+            box-shadow: 0 2px 9px rgba(55, 180, 65, 0.2);
+        }
+
+        &:focus-visible {
+            outline: 2px solid rgb(155, 245, 125);
+            outline-offset: 3px;
+        }
+    }
+}
+
+@media (max-width: 650px) {
+    .informacoes-pix {
+        .Confirmar-Pagamento {
+            gap: 9px;
+            min-height: 48px;
+            margin-top: 18px;
+            padding: 12px 13px;
+            font-size: 15px;
+
+            i {
+                font-size: 15px;
+            }
+        }
+    }
+}
+
+@media (max-width: 380px) {
+    .informacoes-pix {
+        .Confirmar-Pagamento {
+            gap: 7px;
+            padding: 11px 9px;
+            font-size: 14px;
+        }
+    }
+}

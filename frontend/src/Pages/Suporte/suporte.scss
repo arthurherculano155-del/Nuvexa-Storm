@@ -1,0 +1,228 @@
+
+.informacoes {
+    width: 90%;
+    max-width: 850px;
+    margin: 110px auto 50px;
+    padding: 35px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        rgba(27, 14, 45, 0.97),
+        rgba(12, 8, 24, 0.98)
+    );
+
+    border: 1px solid rgba(153, 70, 255, 0.35);
+    border-radius: 17px;
+
+    box-shadow:
+        0 12px 35px rgba(0, 0, 0, 0.3),
+        inset 0 0 25px rgba(126, 0, 255, 0.025);
+
+    h2 {
+        margin: 0 0 32px;
+
+        color: rgb(245, 235, 255);
+        font-size: 29px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+
+        &::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            margin-top: 12px;
+
+            background: linear-gradient(
+                90deg,
+                rgb(145, 65, 235),
+                rgb(190, 120, 255)
+            );
+
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(155, 92, 255, 0.35);
+        }
+    }
+
+    .form-suporte {
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+        gap: 2px;
+
+        label {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            color: rgb(226, 215, 243);
+            font-size: 14px;
+            font-weight: 700;
+
+            br {
+                display: none;
+            }
+
+            input,
+            textarea {
+                width: 100%;
+                padding: 15px 16px;
+                box-sizing: border-box;
+
+                color: rgb(248, 243, 255);
+                background: rgba(255, 255, 255, 0.035);
+
+                border: 1px solid rgba(155, 92, 255, 0.22);
+                border-radius: 11px;
+                outline: none;
+
+                font-family: inherit;
+                font-size: 14px;
+
+                transition: 0.25s ease;
+
+                &::placeholder {
+                    color: rgba(210, 195, 230, 0.4);
+                }
+
+                &:hover {
+                    border-color: rgba(155, 92, 255, 0.45);
+                }
+
+                &:focus {
+                    border-color: rgb(155, 92, 255);
+                    background: rgba(155, 92, 255, 0.055);
+                    box-shadow: 0 0 0 3px rgba(155, 92, 255, 0.12);
+                }
+            }
+
+            .input-discord {
+                height: 54px;
+            }
+
+            .input-duvida {
+                min-height: 170px;
+                resize: vertical;
+                line-height: 1.6;
+            }
+
+            p {
+                align-self: flex-end;
+                margin: -2px 0 0;
+
+                color: rgba(210, 195, 230, 0.5);
+                font-size: 12px;
+                font-weight: 400;
+            }
+        }
+
+        .btn-enviar {
+            width: 100%;
+            height: 53px;
+            margin-top: 20px;
+
+            color: white;
+            background: linear-gradient(
+                110deg,
+                rgb(119, 55, 220),
+                rgb(155, 92, 255)
+            );
+
+            border: 1px solid rgba(190, 140, 255, 0.25);
+            border-radius: 11px;
+
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            box-shadow: 0 5px 18px rgba(125, 65, 220, 0.18);
+            transition: 0.25s ease;
+
+            &:hover {
+                transform: translateY(-2px);
+                filter: brightness(1.12);
+                box-shadow: 0 8px 24px rgba(125, 65, 220, 0.32);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+
+            &:focus-visible {
+                outline: 2px solid rgb(200, 165, 255);
+                outline-offset: 4px;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .informacoes {
+        width: 92%;
+        padding: 28px;
+        margin-top: 90px;
+
+        h2 {
+            font-size: 26px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .informacoes {
+        width: 94%;
+        padding: 23px 18px;
+        margin-top: 75px;
+        border-radius: 13px;
+
+        h2 {
+            font-size: 24px;
+            margin-bottom: 27px;
+        }
+
+        .form-suporte {
+            gap: 12px;
+
+            label {
+                font-size: 13px;
+
+                input,
+                textarea {
+                    padding: 13px;
+                    font-size: 13px;
+                }
+
+                .input-discord {
+                    height: 49px;
+                }
+
+                .input-duvida {
+                    min-height: 145px;
+                }
+
+                p {
+                    font-size: 11px;
+                }
+            }
+
+            .btn-enviar {
+                height: 49px;
+                font-size: 14px;
+            }
+        }
+    }
+}
+
+@media (max-width: 350px) {
+    .informacoes {
+        padding: 20px 14px;
+
+        h2 {
+            font-size: 22px;
+        }
+    }
+}
