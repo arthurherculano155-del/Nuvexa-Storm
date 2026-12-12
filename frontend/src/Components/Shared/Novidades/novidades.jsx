@@ -4,7 +4,7 @@ import { jwtDecode } from 'jwt-decode';
 import { createPortal } from 'react-dom';
 
 export default function NovidadesDisponiveis() {
-    const API_URL = "http://192.168.15.6:7080";
+    const API_URL = "https://nuvexa-storm-backend.onrender.com";;
 
     const token = localStorage.getItem("token");
     const usuario = token ? jwtDecode(token) : null;

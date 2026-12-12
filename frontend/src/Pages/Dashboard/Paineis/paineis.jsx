@@ -7,7 +7,7 @@ import PaineisDisponiveis from '../../../Components/Shared/Paineis/painel';
 import NotFound from '../../NotFound/notFound';
 
 export default function PaineisDash() {
-    const API_URL = "http://192.168.15.6:7080";
+    const API_URL = "https://nuvexa-storm-backend.onrender.com";;
     const token = localStorage.getItem("token");
     const usuario = token ? jwtDecode(token) : null;
 

@@ -3,7 +3,7 @@ import './menuDash.scss';
 import { useEffect, useState } from 'react';
 
 export default function MenuDash() {
-    const API_URL = "http://192.168.15.6:7080";
+    const API_URL = "https://nuvexa-storm-backend.onrender.com";;
 
     const token = localStorage.getItem("token");
 

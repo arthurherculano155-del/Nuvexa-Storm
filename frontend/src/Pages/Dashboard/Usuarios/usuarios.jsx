@@ -9,7 +9,7 @@ import NotFound from '../../NotFound/notFound';
 
 
 export default function Usuario() {
-    const API_URL = "http://192.168.15.6:7080";
+    const API_URL = "https://nuvexa-storm-backend.onrender.com";;
 
     const [login, setLogin] = useState(false);
     const [users, setUsers] = useState([]);

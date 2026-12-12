@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { jwtDecode } from 'jwt-decode';
 
 export default function Suporte() {
-    const API_URL = "http://192.168.15.6:7080";
+    const API_URL = "https://nuvexa-storm-backend.onrender.com";;
     const [login, setLogin] = useState(false);
 
     const token = localStorage.getItem("token");

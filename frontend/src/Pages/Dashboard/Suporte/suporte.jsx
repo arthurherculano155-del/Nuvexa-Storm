@@ -9,7 +9,7 @@ import { createPortal } from 'react-dom';
 import NotFound from '../../NotFound/notFound';
 
 export default function SuporteDash() {
-    const API_URL = "http://192.168.15.6:7080";
+    const API_URL = "https://nuvexa-storm-backend.onrender.com";;
 
     const [finalizar, setFinalizar] = useState(null);
 
